@@ -36,6 +36,10 @@ export const adminFetch = async (path, options = {}) => {
     if (!res.ok && !data.message) {
       data.message = `Request failed (HTTP ${res.status})`;
     }
+    if (res.status === 401 && token && typeof window !== 'undefined') {
+      setAdminToken('');
+      window.dispatchEvent(new Event('s16b-admin-unauthorized'));
+    }
     return { ok: res.ok, status: res.status, data };
   } catch (err) {
     return {

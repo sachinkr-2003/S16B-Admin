@@ -54,10 +54,16 @@ export default function App() {
   };
 
   useEffect(() => {
+    const onUnauthorized = () => {
+      setAdminToken('');
+      setAdminUser(null);
+    };
+    window.addEventListener('s16b-admin-unauthorized', onUnauthorized);
+
     const token = getAdminToken();
     if (!token) {
       setChecking(false);
-      return;
+      return () => window.removeEventListener('s16b-admin-unauthorized', onUnauthorized);
     }
     adminFetch('/api/auth/me')
       .then(({ ok, status, data }) => {
@@ -69,6 +75,8 @@ export default function App() {
         }
       })
       .finally(() => setChecking(false));
+
+    return () => window.removeEventListener('s16b-admin-unauthorized', onUnauthorized);
   }, []);
 
   if (checking) {

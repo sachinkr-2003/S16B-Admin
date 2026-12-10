@@ -14,11 +14,15 @@ export default function DashboardPage({ onStatusesChange }) {
     if (ok && res.success) {
       setData(res);
       if (onStatusesChange && res.game_statuses) onStatusesChange(res.game_statuses);
+    } else if (res?.message) {
+      setMsg({ type: 'error', text: res.message });
     }
   }, [onStatusesChange]);
 
   useEffect(() => {
     loadDashboard();
+    const timer = setInterval(loadDashboard, 10000);
+    return () => clearInterval(timer);
   }, [loadDashboard]);
 
   const quickApproveDeposit = async (id, amount) => {

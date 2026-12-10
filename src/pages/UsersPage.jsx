@@ -27,11 +27,15 @@ export function UsersPage() {
     if (ok && data.success) {
       setUsers(data.users || []);
       if (data.pagination) setPagination(data.pagination);
+    } else if (data?.message) {
+      setMsg({ type: 'error', text: data.message });
     }
   }, [querySearch, page]);
 
   useEffect(() => {
     loadUsers();
+    const timer = setInterval(loadUsers, 10000);
+    return () => clearInterval(timer);
   }, [loadUsers]);
 
   const genRandomPass = () => {
