@@ -86,9 +86,10 @@ export function UsersPage() {
           notes: balanceForm.notes,
         }),
       });
-      setMsg({ type: ok && data.success ? 'success' : 'error', text: data.message });
+      setMsg({ type: ok && data.success ? 'success' : 'error', text: data.message || 'Unable to update balance.' });
       if (ok && data.success) {
         setBalanceModalUser(null);
+        setBalanceForm({ action: 'credit', amount: '', notes: '' });
         loadUsers();
       }
     } finally {
