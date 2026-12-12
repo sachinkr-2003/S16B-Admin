@@ -47,7 +47,7 @@ export const adminFetch = async (path, options = {}) => {
       status: 0,
       data: {
         success: false,
-        message: err?.message || 'Cannot connect to backend server. Please verify backend is running on port 5000.',
+        message: err?.message || 'Cannot connect to backend server. Please verify backend is running on port 5002.',
       },
     };
   }
