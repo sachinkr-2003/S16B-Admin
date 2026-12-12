@@ -142,8 +142,8 @@ export default function AdminLogin({ onLogin }) {
       <style>{ADMIN_LOGIN_CSS}</style>
       <div className="admin-card">
         <div className="admin-header">
-          <div className="admin-icon-shield">
-            <i className="fa-solid fa-shield-halved"></i>
+          <div className="admin-icon-shield" style={{ background: 'transparent', border: 'none', boxShadow: 'none' }}>
+            <img src="/favicon.svg" alt="S16B Admin" width="58" height="58" style={{ borderRadius: '14px' }} />
           </div>
           <div className="admin-brand-title">
             S16B <span>ADMIN</span>

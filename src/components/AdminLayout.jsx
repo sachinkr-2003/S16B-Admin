@@ -187,7 +187,7 @@ export default function AdminLayout({ adminUser, gameStatuses = {}, onLogout }) 
         }}
       >
         <Link to="/" className="sidebar-brand">
-          <i className="fa-solid fa-gem text-info fs-3"></i>
+          <img src="/favicon.svg" alt="S16B Admin" width="38" height="38" style={{ borderRadius: '10px', flexShrink: 0 }} />
           <div>
             <div className="sidebar-brand-title">
               S16B <span>ADMIN</span>
